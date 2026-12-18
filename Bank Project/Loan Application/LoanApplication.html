@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Bank - Loan Application</title>
+    <link rel="stylesheet" href="LoanApplication.css">
+</head>
+<body>
+    <header>
+        <h2>SECURE BANK</h2>
+        <p>Loan Application Portal</p>
+    </header>
+
+    <main class="container">
+        <section class="loan-info">
+            <h1 id="loanName">Personal Loan</h1>
+            <p>Apply for your loan with Secure Bank</p>
+            <div class="details">
+                <div class="loan-details">
+                    <h3>Interest Rate</h3>
+                    <p id="interestRate">10.5% onwards</p>
+                </div>
+                <div>
+                    <h3>Loan Tenure</h3>
+                    <p id="loanTenure">Up to 5 Years</p>
+                </div>
+                <div>
+                    <h3>Maximum Loan Amount</h3>
+                    <p id="loanAmount">Up to ₹25 Lakhs</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="application">
+            <h2>Loan Application Form</h2>
+            <p>Fill in your details to apply.</p>
+
+            <form id="loanForm">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="phone">Mobile Number</label>
+                <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
+
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" name="dob" required>
+
+                <label for="employment">Employment Type</label>
+                <select id="employment" name="employment" required>
+                    <option value="">Select Employment</option>
+                    <option value="Salaried">Salaried</option>
+                    <option value="Self Employed">Self Employed</option>
+                    <option value="Business Owner">Business Owner</option>
+                </select>
+
+                <label for="income">Monthly Income (₹)</label>
+                <input type="number" id="income" name="income" min="1" required>
+
+                <label for="requestAmount">Required Loan Amount (₹)</label>
+                <input type="number" id="requestAmount" name="requestAmount" min="1" required>
+
+                <!-- Loan Duration select JS se insert hoga -->
+
+                <label for="purpose">Loan Purpose</label>
+                <textarea id="purpose" name="purpose" required></textarea>
+
+                <label class="terms">
+                    <input type="checkbox" id="terms" required>
+                    I agree to the Terms &amp; Conditions.
+                </label>
+
+                <button type="submit" id="submitBtn">Submit Application</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="LoanApplication.js"></script>
+</body>
+</html>

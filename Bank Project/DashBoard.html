@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Bank - Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #0f172a;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .balance-card {
+            background: linear-gradient(135deg, #0f766e, #0f172a);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .balance-card h1 {
+            font-size: 32px;
+        }
+
+        .details {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .details p {
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        button {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 7px;
+            background: #dc2626;
+            color: white;
+            cursor: pointer;
+        }
+
+        #message {
+            color: #dc2626;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🏦 Secure Bank</h2>
+    <button onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1 id="customerName">Welcome!</h1>
+        <p>Your Secure Bank Dashboard</p>
+    </div>
+
+    <div class="balance-card">
+        <p>Available Balance</p>
+        <h1 id="balance">₹0.00</h1>
+    </div>
+
+    <div class="details">
+        <h2>Customer Details</h2>
+
+        <p>Customer ID: <strong id="customerId">Loading...</strong></p>
+        <p>Full Name: <strong id="fullName">Loading...</strong></p>
+        <p>Account Number: <strong id="accountNumber">Loading...</strong></p>
+        <p>Email: <strong id="email">Loading...</strong></p>
+        <p>Phone: <strong id="phone">Loading...</strong></p>
+
+        <p id="message"></p>
+    </div>
+
+</div>
+
+<script>
+async function loadDashboard() {
+
+    const token = sessionStorage.getItem("token");
+
+    if (!token) {
+        window.location.href = "LoginSection.html";
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "http://localhost:3000/api/auth/dashboard",
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            sessionStorage.removeItem("token");
+            window.location.href = "LoginSection.html";
+            return;
+        }
+
+        const customer = data.customer;
+
+        document.getElementById("customerName").textContent =
+            "Welcome, " + customer.full_name;
+
+        document.getElementById("customerId").textContent =
+            customer.customer_id;
+
+        document.getElementById("fullName").textContent =
+            customer.full_name;
+
+        document.getElementById("accountNumber").textContent =
+            customer.account_number;
+
+        document.getElementById("email").textContent =
+            customer.email;
+
+        document.getElementById("phone").textContent =
+            customer.phone;
+
+        document.getElementById("balance").textContent =
+            "₹" + Number(customer.balance).toFixed(2);
+
+    } catch (error) {
+        document.getElementById("message").textContent =
+            "Unable to connect to server.";
+        console.error(error);
+    }
+}
+
+async function logout() {
+
+    const token = sessionStorage.getItem("token");
+
+    try {
+        await fetch("http://localhost:3000/api/auth/logout", {
+            method: "POST",
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+    } catch (error) {
+        console.error("Logout Error:", error);
+    }
+
+    sessionStorage.removeItem("token");
+    window.location.href = "LoginSection.html";
+}
+
+loadDashboard();
+</script>
+
+</body>
+</html>

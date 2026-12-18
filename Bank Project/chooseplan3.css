@@ -1,0 +1,159 @@
+*
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+body
+{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,#04152d,#062b57,#0b3f75);
+    padding: 40px;
+}
+.payment-container
+{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+.payment-box
+{
+    width: 650px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,.2);
+    backdrop-filter: blur(18px);
+    border-radius: 20px;
+    padding: 40px;
+    color: #fff;
+    box-shadow: 0 0 35px rgba(0,0,0,.4);
+}
+.payment-box h1
+{
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+.subtitle
+{
+    text-align: center;
+    color: #d8d8d8;
+    margin-bottom: 35px;
+}
+.selected-plan
+{
+    background: rgba(0,191,255,.15);
+    border: 2px solid #00d9ff;
+    border-radius: 15px;
+    text-align: center;
+    padding: 25px;
+    margin-bottom: 35px;
+}
+.selected-plan h2
+{
+    color: #00d9ff;
+    margin-bottom: 12px;
+}
+.selected-plan h3
+{
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+.selected-plan h4
+{
+    font-size: 28px;
+    color: #ffe066;
+}
+.input-box
+{
+    margin-bottom: 20px;
+}
+.input-box label
+{
+    display: block;
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+.input-box input
+{
+    width: 100%;
+    padding: 15px;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    background: rgba(255,255,255,.12);
+    color: white;
+    font-size: 16px;
+}
+.input-box input::placeholder
+{
+    color: #d9d9d9;
+}
+.continue-btn
+{
+    width: 100%;
+    margin-top: 15px;
+    padding: 15px;
+    padding: 16px;
+    border: none;
+    border-radius: 50px;
+    background: #00d9ff;
+    color: #002244;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+.continue-btn:hover
+{
+    transform: scale(1.03);
+    background: #00d8e6;
+}
+
+/*-----PAYMENT METHOD SECTION-----*/
+.payment-section
+{
+    margin: 35px 0;
+}
+.payment-section h2
+{
+    color: #00d9ff;
+    margin-bottom: 18px;
+    font-size: 25px;
+    text-align: center;
+}
+.payment-grid
+{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+.payment-card
+{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(255,255,255,.15);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .3s;
+}
+.payment-card:hover
+{
+    border-color: #00d8ff;
+    transform: translateY(-3px);
+}
+.payment-card input
+{
+    transform: scale(1.2);
+}
+.payment-card span
+{
+    font-size: 17px;
+    color: #fff;
+}

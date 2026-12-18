@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Plans | Secure Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="subscription.css">
+</head>
+<body>
+
+    <section class="plans">
+        <div class="plans-header">
+            <span class="badge-top">PREMIUM BANKING</span>
+            <h1>Choose Your Banking Plan</h1>
+            <p>Unlock exclusive benefits, zero balance accounts, and priority support.</p>
+        </div>
+
+        <div class="card-container">
+
+            <!-- Silver Plan -->
+            <div class="card">
+                <div class="card-glow"></div>
+                <div class="plan-icon"><i class="fas fa-medal"></i></div>
+                <h2>Silver Membership</h2>
+                <h3>₹99 <span>/ Month</span></h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Savings Account</li>
+                    <li><i class="fas fa-check-circle"></i> Debit Card</li>
+                    <li><i class="fas fa-check-circle"></i> Mobile Banking</li>
+                    <li><i class="fas fa-check-circle"></i> Net Banking</li>
+                    <li><i class="fas fa-check-circle"></i> Email Support</li>
+                </ul>
+                <button onclick="selectPlan('Silver Membership', 99)">
+                    Choose Plan <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Gold Plan (Most Popular) -->
+            <div class="card popular">
+                <span class="badge">Most Popular</span>
+                <div class="card-glow"></div>
+                <div class="plan-icon"><i class="fas fa-crown"></i></div>
+                <h2>Gold Membership</h2>
+                <h3>₹299 <span>/ Month</span></h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Everything in Silver</li>
+                    <li><i class="fas fa-check-circle"></i> Zero Balance</li>
+                    <li><i class="fas fa-check-circle"></i> Cashback Offers</li>
+                    <li><i class="fas fa-check-circle"></i> Priority Support</li>
+                    <li><i class="fas fa-check-circle"></i> Unlimited Transfers</li>
+                    <li><i class="fas fa-check-circle"></i> Free Cheque Book</li>
+                </ul>
+                <button onclick="selectPlan('Gold Membership', 299)">
+                    Choose Plan <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Premium Plan -->
+            <div class="card">
+                <div class="card-glow"></div>
+                <div class="plan-icon"><i class="fas fa-gem"></i></div>
+                <h2>Premium Membership</h2>
+                <h3>₹599 <span>/ Month</span></h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Everything in Gold</li>
+                    <li><i class="fas fa-check-circle"></i> Relationship Manager</li>
+                    <li><i class="fas fa-check-circle"></i> Airport Lounge Access</li>
+                    <li><i class="fas fa-check-circle"></i> Investment Advice</li>
+                    <li><i class="fas fa-check-circle"></i> Premium Rewards</li>
+                </ul>
+                <button onclick="selectPlan('Premium Membership', 599)">
+                    Choose Plan <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+        </div>
+    </section>
+         <!-- SUBSCRIPTION FORM MODAL -->
+<div id="subscriptionModal" class="modal-overlay">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+        <h2 id="modalPlanTitle">Complete Your Subscription</h2>
+        <p id="modalPlanPrice" class="modal-price"></p>
+
+        <form id="subscriptionForm">
+            <input type="hidden" id="selectedPlanName">
+            <input type="hidden" id="selectedPlanPrice">
+
+            <label>Full Name</label>
+            <input type="text" id="subFullName" required placeholder="Enter your full name">
+
+            <label>Email Address</label>
+            <input type="email" id="subEmail" required placeholder="Enter your email">
+
+            <label>Mobile Number</label>
+            <input type="tel" id="subPhone" pattern="[0-9]{10}" required placeholder="10-digit mobile number">
+
+            <label>Account Number (Optional)</label>
+            <input type="text" id="subAccount" placeholder="Enter existing account no. (if any)">
+
+            <label>Payment Method</label>
+            <select id="subPayment" required>
+                <option value="">Select Payment Method</option>
+                <option value="UPI">UPI</option>
+                <option value="Debit Card">Debit Card</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="Net Banking">Net Banking</option>
+            </select>
+
+            <button type="submit" class="modal-submit-btn">Confirm Subscription</button>
+        </form>
+    </div>
+</div>
+    <script src="subscription.js"></script>
+</body>
+</html>

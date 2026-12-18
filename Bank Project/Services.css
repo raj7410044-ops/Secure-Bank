@@ -1,0 +1,313 @@
+/* ================= GLOBAL ================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #1e293b;
+}
+
+/* ================= HEADER ================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: linear-gradient(90deg, #0b1f3a, #123c69);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: white;
+    padding: 4px;
+}
+
+.logo h1 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #dbeafe;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    background: #ffd700;
+    color: #0b1f3a;
+}
+
+/* ================= SERVICES HERO ================= */
+.services-hero {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    background:
+        linear-gradient(135deg, rgba(8, 28, 56, 0.88), rgba(16, 64, 120, 0.78)),
+        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.services-hero-content {
+    max-width: 850px;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.services-hero-content h1 {
+    font-size: 52px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.5);
+    letter-spacing: 1px;
+}
+
+.services-hero-content p {
+    font-size: 19px;
+    color: #e0ecff;
+    margin-bottom: 32px;
+    line-height: 1.6;
+}
+
+.services-btn {
+    display: inline-block;
+    padding: 14px 38px;
+    font-size: 16px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #ffd700, #ffb700);
+    color: #0b1f3a;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 8px 25px rgba(255, 200, 0, 0.5);
+    transition: 0.3s;
+}
+
+.services-btn:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 12px 30px rgba(255, 200, 0, 0.7);
+}
+
+/* ================= SECTION TITLE ================= */
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 36px;
+    color: #0b1f3a;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+/* ================= SERVICES CARDS ================= */
+.services {
+    padding: 80px 50px;
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.services-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow:
+        0 12px 25px rgba(16, 64, 120, 0.12),
+        0 3px 8px rgba(0, 0, 0, 0.05),
+        inset 0 1px 0 #ffffff;
+    border: 1px solid rgba(16, 64, 120, 0.08);
+    transition: all 0.35s ease;
+    transform: perspective(1000px) translateY(0);
+}
+
+.services-card:hover {
+    transform: perspective(1000px) translateY(-12px) rotateX(3deg);
+    box-shadow:
+        0 22px 45px rgba(16, 64, 120, 0.25),
+        0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.service-img-box {
+    width: 100%;
+    height: 170px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    background: #e7f0ff;
+}
+
+.service-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.services-card:hover .service-img-box img {
+    transform: scale(1.08);
+}
+
+.services-card h3 {
+    font-size: 21px;
+    color: #0b1f3a;
+    margin-bottom: 10px;
+}
+
+.services-card p {
+    font-size: 14.5px;
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.services-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #123c69;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.services-card a:hover {
+    color: #d97706;
+    gap: 12px;
+}
+
+/* ================= INVESTMENT & INSURANCE ================= */
+.investment {
+    padding: 80px 50px;
+    background: linear-gradient(135deg, #0b1f3a, #123c69);
+    color: white;
+}
+
+.investment .container {
+    max-width: 1250px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.investment h2 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.investment .section-text {
+    color: #cbd5e1;
+    font-size: 16px;
+    margin-bottom: 45px;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.investment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.investment-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    padding: 32px 22px;
+    text-align: left;
+    transition: 0.35s;
+}
+
+.investment-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 18px 35px rgba(0,0,0,0.3);
+}
+
+.investment-card .icon {
+    font-size: 32px;
+    color: #ffd700;
+    margin-bottom: 12px;
+}
+
+.investment-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.investment-card p {
+    font-size: 14.5px;
+    color: #e2e8f0;
+    line-height: 1.6;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .services-hero-content h1 {
+        font-size: 36px;
+    }
+
+    .services,
+    .investment {
+        padding: 50px 20px;
+    }
+}

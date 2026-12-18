@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Services | Secure Bank</title>
+
+    <link rel="stylesheet" href="ExploreService.css">
+
+</head>
+
+<body>
+
+    <section class="es-section" id="exploreServices">
+
+        <!-- Animated Background -->
+        <canvas id="esParticles" class="es-particles"></canvas>
+
+        <div class="es-glow es-glow-one"></div>
+        <div class="es-glow es-glow-two"></div>
+
+        <div class="es-container">
+
+            <!-- Heading -->
+            <div class="es-heading es-reveal">
+
+                <span class="es-tag">
+                    <span class="es-dot"></span>
+                    THE SECURE BANK EXPERIENCE
+                </span>
+
+                <h1>
+                    Explore Beyond
+                    <span>Banking.</span>
+                </h1>
+
+                <p>
+                    More than banking. A smarter way to experience
+                    your financial world with confidence,
+                    convenience and innovation.
+                </p>
+
+                <button class="es-discover-btn" id="esDiscover">
+                    Discover the Experience
+                    <span>↗</span>
+                </button>
+
+            </div>
+
+
+            <!-- Feature Cards -->
+            <div class="es-grid" id="esFeatureGrid">
+
+                <!-- Digital Security -->
+                <button class="es-card es-reveal"
+                    type="button"
+                    data-title="Digital Security"
+                    data-description="Your financial security deserves attention. Explore the importance of secure authentication, data protection and responsible digital banking practices.">
+
+                    <div class="es-card-top">
+                        <span class="es-icon">◈</span>
+                        <span class="es-number">01 / 04</span>
+                    </div>
+
+                    <div class="es-card-content">
+                        <h2>Digital Security</h2>
+
+                        <p>
+                            Protection-first banking with security
+                            at the heart of every experience.
+                        </p>
+                    </div>
+
+                    <div class="es-card-bottom">
+                        <span>Explore Feature</span>
+                        <span class="es-arrow">↗</span>
+                    </div>
+
+                    <div class="es-shine"></div>
+
+                </button>
+
+
+                <!-- Smart Banking -->
+                <button class="es-card es-reveal"
+                    type="button"
+                    data-title="Smart Banking"
+                    data-description="Discover a convenient digital banking experience designed around simplicity, easy navigation and smarter ways to manage everyday banking activities.">
+
+                    <div class="es-card-top">
+                        <span class="es-icon">✧</span>
+                        <span class="es-number">02 / 04</span>
+                    </div>
+
+                    <div class="es-card-content">
+                        <h2>Smart Banking</h2>
+
+                        <p>
+                            Experience modern banking with a
+                            simple and convenient digital approach.
+                        </p>
+                    </div>
+
+                    <div class="es-card-bottom">
+                        <span>Explore Feature</span>
+                        <span class="es-arrow">↗</span>
+                    </div>
+
+                    <div class="es-shine"></div>
+
+                </button>
+
+
+                <!-- Financial Growth -->
+                <button class="es-card es-reveal"
+                    type="button"
+                    data-title="Financial Growth"
+                    data-description="Build better financial habits through savings awareness, financial planning and informed decisions for your future.">
+
+                    <div class="es-card-top">
+                        <span class="es-icon">⌁</span>
+                        <span class="es-number">03 / 04</span>
+                    </div>
+
+                    <div class="es-card-content">
+                        <h2>Financial Growth</h2>
+
+                        <p>
+                            Make informed financial decisions
+                            and move towards your future goals.
+                        </p>
+                    </div>
+
+                    <div class="es-card-bottom">
+                        <span>Explore Feature</span>
+                        <span class="es-arrow">↗</span>
+                    </div>
+
+                    <div class="es-shine"></div>
+
+                </button>
+
+
+                <!-- Customer Support -->
+                <button class="es-card es-reveal"
+                    type="button"
+                    data-title="Always Connected"
+                    data-description="A better banking experience starts with clear information, accessible assistance and customer-focused support whenever help is needed.">
+
+                    <div class="es-card-top">
+                        <span class="es-icon">◎</span>
+                        <span class="es-number">04 / 04</span>
+                    </div>
+
+                    <div class="es-card-content">
+                        <h2>Always Connected</h2>
+
+                        <p>
+                            Discover a customer-focused experience
+                            with assistance when you need it.
+                        </p>
+                    </div>
+
+                    <div class="es-card-bottom">
+                        <span>Explore Feature</span>
+                        <span class="es-arrow">↗</span>
+                    </div>
+
+                    <div class="es-shine"></div>
+
+                </button>
+
+            </div>
+
+
+            <!-- Footer -->
+            <div class="es-footer es-reveal">
+                <span></span>
+
+                <p>
+                    SECURE BANK — BANKING WITH CONFIDENCE
+                </p>
+
+                <span></span>
+            </div>
+
+        </div>
+
+
+        <!-- Information Popup -->
+        <div class="es-modal" id="esModal"
+            role="dialog"
+            aria-modal="true"
+            aria-hidden="true"
+            aria-labelledby="esModalTitle">
+
+            <div class="es-modal-box">
+
+                <button class="es-close"
+                    id="esClose"
+                    type="button"
+                    aria-label="Close popup">
+                    ×
+                </button>
+
+                <span class="es-modal-tag">
+                    SECURE BANK EXPERIENCE
+                </span>
+
+                <h2 id="esModalTitle">
+                    Feature Title
+                </h2>
+
+                <p id="esModalDescription">
+                    Feature Description
+                </p>
+
+                <div class="es-modal-line"></div>
+
+                <span class="es-modal-note">
+                    SMARTER BANKING. BETTER EXPERIENCES.
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <script src="ExploreService.js"></script>
+
+</body>
+</html>

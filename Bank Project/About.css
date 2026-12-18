@@ -1,0 +1,327 @@
+/* ================= GLOBAL ================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #1e293b;
+}
+
+/* ================= HEADER ================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: linear-gradient(90deg, #0b1f3a, #123c69);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: white;
+    padding: 4px;
+}
+
+.logo h1 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #dbeafe;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    background: #ffd700;
+    color: #0b1f3a;
+}
+
+/* ================= FUTURE BANK HERO ================= */
+.future-bank {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 60px 8%;
+    background:
+        linear-gradient(135deg, rgba(8, 28, 56, 0.92), rgba(16, 64, 120, 0.85)),
+        url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.future-bank::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.15), transparent 70%);
+    top: -100px;
+    right: -100px;
+    border-radius: 50%;
+}
+
+/* LEFT TEXT */
+.future-text {
+    flex: 1;
+    max-width: 600px;
+    position: relative;
+    z-index: 2;
+}
+
+.future-text .badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(255, 215, 0, 0.15);
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    color: #ffd700;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+}
+
+.future-text h2 {
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 18px;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.5);
+}
+
+.future-text h2 strong {
+    color: #ffd700;
+    font-weight: 700;
+}
+
+.future-text p {
+    font-size: 17px;
+    color: #dbeafe;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 14px 30px;
+    font-size: 15.5px;
+    font-weight: 600;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ffd700, #ffb700);
+    color: #0b1f3a;
+    box-shadow: 0 8px 25px rgba(255, 200, 0, 0.5);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 12px 30px rgba(255, 200, 0, 0.7);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+}
+
+.btn-secondary:hover {
+    background: white;
+    color: #0b1f3a;
+    transform: translateY(-4px);
+}
+
+/* ================= 3D PHONE MOCKUP ================= */
+.phone-area {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px;
+    position: relative;
+    z-index: 2;
+}
+
+.phone {
+    width: 290px;
+    height: 580px;
+    background: #0a1526;
+    border-radius: 42px;
+    padding: 14px;
+    box-shadow:
+        0 30px 60px rgba(0,0,0,0.6),
+        0 0 0 4px #1e293b,
+        inset 0 0 15px rgba(255,255,255,0.08);
+    transform: rotateY(-12deg) rotateX(4deg);
+    transition: transform 0.5s ease;
+    position: relative;
+}
+
+.phone:hover {
+    transform: rotateY(0deg) rotateX(0deg) translateY(-8px);
+}
+
+.phone-top {
+    width: 90px;
+    height: 22px;
+    background: #0a1526;
+    border-radius: 0 0 14px 14px;
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+}
+
+.screen {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(160deg, #123c69, #0b1f3a);
+    border-radius: 30px;
+    padding: 50px 20px 20px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.screen h4 {
+    font-size: 14px;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.screen h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.screen p {
+    font-size: 12.5px;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+}
+
+.status {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.status span {
+    font-size: 11px;
+    background: rgba(255,255,255,0.1);
+    padding: 5px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #e2e8f0;
+}
+
+.mini-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 12px 14px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(6px);
+}
+
+.mini-box h5 {
+    font-size: 13px;
+    font-weight: 500;
+    color: #e2e8f0;
+}
+
+.mini-box p {
+    font-size: 13.5px;
+    font-weight: 600;
+    margin: 0;
+    color: #ffd700;
+}
+
+.mini-box p.green {
+    color: #4ade80;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 950px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .future-bank {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 20px;
+    }
+
+    .future-text h2 {
+        font-size: 34px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .phone {
+        transform: none;
+        width: 260px;
+        height: 520px;
+    }
+}

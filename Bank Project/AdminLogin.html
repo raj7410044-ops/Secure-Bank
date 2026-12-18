@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Bank - Admin Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="AdminLogin.css">
+</head>
+<body>
+
+    <div class="login-container">
+
+        <div class="login-header">
+            <div class="logo-circle">
+                <i class="fas fa-user-shield"></i>
+            </div>
+            <h1>SECURE BANK</h1>
+            <p>Administrator Portal</p>
+        </div>
+
+        <form id="adminLoginForm" autocomplete="off">
+
+            <h2>Admin Login</h2>
+
+            <label for="adminEmail">Email Address</label>
+            <div class="input-box">
+                <i class="fas fa-envelope"></i>
+                <input
+                    type="email"
+                    id="adminEmail"
+                    placeholder="Enter admin email"
+                    autocomplete="off"
+                    required
+                >
+            </div>
+
+            <label for="adminPassword">Password</label>
+            <div class="input-box">
+                <i class="fas fa-lock"></i>
+                <input
+                    type="password"
+                    id="adminPassword"
+                    placeholder="Enter password"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <p id="loginMessage"></p>
+
+            <button type="submit" id="loginBtn">
+                <i class="fas fa-right-to-bracket"></i> Login
+            </button>
+
+        </form>
+
+        <p class="footer-text">
+            <i class="fas fa-shield-halved"></i> Secure Bank Admin Panel
+        </p>
+
+    </div>
+
+    <script src="AdminLogin.js"></script>
+</body>
+</html>

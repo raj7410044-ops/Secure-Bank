@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Loan | Secure Bank</title>
+    <link rel="stylesheet" href="Car-Loan.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="Services.html" class="back-btn">← Back</a>
+        <div class="logo">SECURE <span>BANK</span></div>
+        <div class="nav-tag">AUTO FINANCE</div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+            <span class="eyebrow">DRIVE YOUR DREAM</span>
+
+            <h1>
+                Your Dream Car.
+                <span>Our Smart Finance.</span>
+            </h1>
+
+            <p>
+                Make your dream car a reality with flexible
+                car loans, attractive interest rates and
+                easy monthly payments.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#calculator" class="secondary-btn">
+                    Calculate EMI
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <h3>7.5%*</h3>
+                    <p>Starting Interest</p>
+                </div>
+
+                <div>
+                    <h3>7 Years</h3>
+                    <p>Flexible Tenure</p>
+                </div>
+
+                <div>
+                    <h3>90%</h3>
+                    <p>Loan Funding*</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3D Car -->
+        <div class="car-visual">
+            <div class="glow-circle"></div>
+
+            <div class="car-image">
+                <img
+                    src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=85"
+                    alt="Premium car"
+                >
+            </div>
+
+            <div class="floating-card">
+                <span>YOUR NEXT JOURNEY</span>
+                <h3>Starts Here.</h3>
+                <p>Smart Auto Finance</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits">
+        <div class="section-heading">
+            <span>WHY SECURE BANK?</span>
+            <h2>Drive More. Worry Less.</h2>
+            <p>Enjoy a smarter and easier car financing experience.</p>
+        </div>
+
+        <div class="benefit-grid">
+
+            <div class="benefit-card">
+                <div class="benefit-icon">₹</div>
+                <h3>Affordable EMI</h3>
+                <p>Choose monthly payments that fit your budget.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">↗</div>
+                <h3>Quick Processing</h3>
+                <p>Simple application process with quick processing.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">◈</div>
+                <h3>Flexible Tenure</h3>
+                <p>Select a repayment period that suits your needs.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">✓</div>
+                <h3>Easy Documentation</h3>
+                <p>Simple documentation for a smooth experience.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- EMI Calculator -->
+    <section class="calculator-section" id="calculator">
+
+        <div class="calculator-intro">
+            <span>SMART FINANCIAL PLANNING</span>
+            <h2>Calculate Your <strong>Car EMI</strong></h2>
+            <p>
+                Adjust your loan amount, interest rate and tenure
+                to calculate your estimated monthly EMI.
+            </p>
+        </div>
+
+        <div class="calculator-box">
+
+            <div class="calculator-inputs">
+
+                <div class="input-group">
+                    <div class="input-heading">
+                        <label>Loan Amount</label>
+                        <strong id="amountValue">₹8,00,000</strong>
+                    </div>
+
+                    <input type="range" id="loanAmount"
+                        min="100000" max="5000000"
+                        step="50000" value="800000">
+
+                    <div class="range-labels">
+                        <span>₹1 Lakh</span>
+                        <span>₹50 Lakh</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-heading">
+                        <label>Interest Rate (p.a.)</label>
+                        <strong id="rateValue">9.5%</strong>
+                    </div>
+
+                    <input type="range" id="interestRate"
+                        min="7" max="16" step="0.1" value="9.5">
+
+                    <div class="range-labels">
+                        <span>7%</span>
+                        <span>16%</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-heading">
+                        <label>Loan Tenure</label>
+                        <strong id="tenureValue">5 Years</strong>
+                    </div>
+
+                    <input type="range" id="loanTenure"
+                        min="1" max="7" step="1" value="5">
+
+                    <div class="range-labels">
+                        <span>1 Year</span>
+                        <span>7 Years</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="emi-result">
+                <span class="result-label">YOUR MONTHLY EMI</span>
+
+                <h2 id="monthlyEMI">₹16,800</h2>
+
+                <div class="result-line"></div>
+
+                <div class="result-row">
+                    <span>Principal Amount</span>
+                    <strong id="principal">₹8,00,000</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>Total Interest</span>
+                    <strong id="totalInterest">₹0</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>Total Payment</span>
+                    <strong id="totalPayment">₹0</strong>
+                </div>
+
+                <small>*Indicative EMI. Actual terms may vary.</small>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo">SECURE <span>BANK</span></div>
+        <p>Smart Finance. Better Journeys.</p>
+        <p class="copyright">
+            © 2026 Secure Bank. All Rights Reserved.
+        </p>
+    </footer>
+
+    <script src="Car-Loan.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+.premium-hero
+{
+    width: auto;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 6%;
+    background: linear-gradient(rgba(4,18,48,.85),
+    rgba(8,32,78,.92)), url("premiumbg.jpg");
+    background-size: cover;
+    background-position: center;
+}
+.premium-content
+{
+    max-width: 600px;
+}
+.premium-content h1
+{
+    font-size: 50px;
+    color: #fff;
+    margin-bottom: 20px;
+}
+.premium-content h1 span
+{
+    color: #00d4ff;
+}
+.premium-content p
+{
+    color: #d8e8ff;
+    max-width: 550px;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 45px;
+    margin: 20px auto 40px;
+}
+.premium-btns
+{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.join-btn,
+.learn-btn
+{
+    text-decoration: none;
+    padding: 16px 38px;
+    border-radius: 50px;
+    font-size: 600;
+    transition: .4s;
+}
+.join-btn
+{
+    background: #00d4ff;
+    color: #001b3d;
+}
+.join-btn:hover
+{
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(0,212,255,.4);
+}
+.learn-btn
+{
+    border: 2px solid #00d4ff;
+    color: #fff;
+}
+.learn-btn:hover
+{
+    background: #00d4ff;
+    color: #001b3d;
+}
+
+
+/*-----PREMIUM BENEFITS SECTION-----*/
+
+.premium-benefits
+{
+    padding: 100px 8%;
+    background: #071a38;
+}
+.benefits-grid
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 30px;
+    margin-top: 60px;
+}
+.benefit-box
+{
+    background: #0d2347;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 20px;
+    padding: 35px;
+    transition: .4s;
+}
+.benefit-box:hover
+{
+    transform: translateY(-10px);
+    border-color: #00d4ff;
+    box-shadow: 0 15px 35px rgba(0,212,255,.25);
+}
+.benefit-box h3
+{
+    color: #fff;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+.benefit-box p
+{
+    color: #cfd8e3;
+    line-height: 1.8;
+}
+.section-title h2
+{
+    text-align: center;
+    font-size: 35px;
+    color: white;
+}
+.section-title p
+{
+    text-align: center;
+    font-size: 30px;
+    color: white;
+}

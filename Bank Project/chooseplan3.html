@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Choose Plan</title>
+        <link rel="stylesheet" href="chooseplan3.css">
+    </head>
+    <body>
+        <div class="payment-container">
+            <div class="payment-box">
+                <h1>💎 Premium Membership</h1>
+                <p class="subtitle">
+                    Complete your payments to active premium banking.
+                </p>
+                <div class="selected-plan">
+                    <h2>Selected Plan</h2>
+                    <h3>Silver Plan</h3>
+                    <h4>₹599 / Month</h4>
+                </div>
+
+                <form>
+                    <div class="input-box">
+                        <label>Account Number</label>
+                        <input type="text" placeholder="Enter Your Account Number">
+                    </div>
+
+                    <div class="input-box">
+                        <label>Account Holder Name</label>
+                        <input type="text" placeholder="Enter Name">
+                    </div>
+
+                    <div class="input-box">
+                        <label>Registration Mobile Number</label>
+                        <input type="tel" placeholder="Enter Mobile Number">
+                    </div>
+
+                    <div class="input-box">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="Enter Email">
+                    </div>
+
+                    <button type="submit" class="continue-btn">
+                        Continue Payment ➡ 
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!----PAYMENT METHOD SECTION--->
+        <div class="payment-section">
+            <h2>Payment Method</h2>
+            <div class="payment-grid">
+                <label class="payment-card">
+                    <input type="radio" name="payment" checked>
+                    <span>📱 UPI</span>
+                </label>
+
+                <label class="payment-card">
+                    <input type="radio" name="payment">
+                    <span>💳 Debit Card</span>
+                </label>
+
+                <label class="payment-card">
+                    <input type="radio" name="payment">
+                    <span>🪪 Credit Card</span>
+                </label>
+
+                <label class="payment-card">
+                    <input type="radio" name="payment">
+                    <span>🏦 Net Banking</span>
+                </label>
+
+                <label class="payment-card">
+                    <input type="radio" name="payment">
+                    <span>👛 Wallet</span>
+                </label>
+            </div>
+        </div>
+        <script src="payment.js"></script>
+    </body>
+</html>

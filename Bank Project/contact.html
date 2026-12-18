@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Bank Contact</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <img src="Securebank.png" alt="Secure Bank">
+            <h1>Secure Bank</h1>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="Accounts.html">Accounts</a>
+            <a href="Services.html">Services</a>
+            <a href="About.html">About</a>
+            <a href="#" class="active">Contact</a>
+        </nav>
+    </header>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+
+        <div class="contact-heading">
+            <span class="badge">SECURE BANK</span>
+            <h2>Get In <b>Touch</b></h2>
+            <p>Have a question? Our support team is always ready to help you.</p>
+        </div>
+
+        <div class="contact-container">
+
+            <!-- LEFT SIDE INFO -->
+            <div class="contact-info">
+
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-location-dot"></i></div>
+                    <div>
+                        <h3>Visit Us</h3>
+                        <p>Secure Bank Tower<br>Mumbai, India</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-phone-volume"></i></div>
+                    <div>
+                        <h3>Call Us</h3>
+                        <p>1800-123-4567</p>
+                        <small>24/7 Customer Support</small>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-envelope-open-text"></i></div>
+                    <div>
+                        <h3>Email Us</h3>
+                        <p>support@securebank.com</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDE FORM -->
+            <div class="contact-form">
+
+                <div class="form-glow"></div>
+
+                <h3>Send Us a Message</h3>
+
+                <form id="contactForm">
+
+                    <div class="input-row">
+                        <input
+                            type="text"
+                            id="contactName"
+                            placeholder="Full Name"
+                            required
+                        >
+                        <input
+                            type="email"
+                            id="contactEmail"
+                            placeholder="Email Address"
+                            required
+                        >
+                    </div>
+
+                    <input
+                        type="tel"
+                        id="contactPhone"
+                        placeholder="Phone Number"
+                        pattern="[6-9][0-9]{9}"
+                        maxlength="10"
+                        title="Enter a valid 10-digit Indian mobile number (starting with 6-9)"
+                        required
+                    >
+
+                    <textarea
+                        id="contactMessage"
+                        placeholder="Write your message..."
+                        required
+                    ></textarea>
+
+                    <button type="submit" id="contactSubmitBtn">
+                        Send Message <i class="fas fa-arrow-right"></i>
+                    </button>
+
+                    <p id="contactResponse" style="margin-top:14px; text-align:center; font-weight:500; min-height:22px;"></p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT SCRIPT -->
+    <script>
+        const contactForm = document.getElementById("contactForm");
+        const contactResponse = document.getElementById("contactResponse");
+        const contactSubmitBtn = document.getElementById("contactSubmitBtn");
+
+        contactForm.addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            contactResponse.textContent = "";
+
+            const full_name = document.getElementById("contactName").value.trim();
+            const email = document.getElementById("contactEmail").value.trim();
+            const phone = document.getElementById("contactPhone").value.trim();
+            const message = document.getElementById("contactMessage").value.trim();
+
+            if (!full_name || !email || !phone || !message) {
+                contactResponse.style.color = "#f87171";
+                contactResponse.textContent = "Please fill all fields.";
+                return;
+            }
+
+            if (!/^[6-9][0-9]{9}$/.test(phone)) {
+    contactResponse.style.color = "#f87171";
+    contactResponse.textContent = "Please enter a valid 10-digit Indian mobile number.";
+    return;
+}
+
+            try {
+                contactSubmitBtn.disabled = true;
+                contactSubmitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+
+                const response = await fetch("http://localhost:3000/api/contact/send", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ full_name, email, phone, message })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Failed to send message");
+                }
+
+                contactResponse.style.color = "#4ade80";
+                contactResponse.textContent = "✅ " + data.message;
+
+                contactForm.reset();
+
+            } catch (error) {
+                console.error("Contact Error:", error);
+                contactResponse.style.color = "#f87171";
+                contactResponse.textContent = "❌ " + (error.message || "Something went wrong. Please try again.");
+            } finally {
+                contactSubmitBtn.disabled = false;
+                contactSubmitBtn.innerHTML = 'Send Message <i class="fas fa-arrow-right"></i>';
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Secure Bank- Login</title>
+        <link rel="stylesheet" href="LoginSection.css">
+    </head>
+    <body>
+        <header>
+            <!----SECURE BANK LOGO------->
+            <div class="logo">
+                <img src="Securebank.png" alt="Secure Bank">
+            <h1>Secure Bank</h1>
+            </div>
+            <nav>
+                <a href="index.html">Home</a>
+                
+            </nav>
+        </header>
+    
+
+        <section class="login-container">
+            <div class="login-card">
+                <div class="bank-icon">🏦</div>
+                <h1>Welcome Bank!</h1>
+                <p class="subtitle">Login to your Secure Bank Account</p>
+                <form id="loginForm">
+                <div class="input-group">
+                    <label>Account Number</label>
+                        <input type="text"
+                        id="account"
+                        placeholder="Enter Account Number"
+                        maxlength="20"
+                        required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+
+                        <div class="password-box">
+                            <input type="password"
+                            id="password"
+                            placeholder="Enter Password"
+                            required>
+
+                            <button type="button"
+                            id="togglePassword">Show</button>
+                        </div>
+                    </div>
+
+                    <div class="options">
+                        <label>
+                            <input type="checkbox" id="remember">
+                            Remember Me
+                        </label>
+
+                        <a href="forgot-password.html">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="login-btn">Login Account</button>
+
+                    <p id="message"></p>
+                </form>
+
+                <div class="register">
+                    Don't have an account?
+                    <a href="OpenAccount.html">Create Account</a>
+                </div>
+
+                <div class="security">
+                    🔒 Your banking information is protected.
+                </div>
+            </div>
+        </section>
+        <script>
+            const password = document.getElementById("password");
+const toggle = document.getElementById("togglePassword");
+const loginForm = document.getElementById("loginForm");
+const message = document.getElementById("message");
+
+// Show / Hide Password
+toggle.addEventListener("click", function () {
+    if (password.type === "password") {
+        password.type = "text";
+        toggle.textContent = "Hide";
+    } else {
+        password.type = "password";
+        toggle.textContent = "Show";
+    }
+});
+
+// Backend Login API
+loginForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const account = document.getElementById("account").value.trim();
+    const pass = password.value;
+
+    if (!/^\d{8,20}$/.test(account)) {
+        message.textContent = "Please enter a valid account number.";
+        message.style.color = "red";
+        return;
+    }
+
+    if (pass.length < 8) {
+        message.textContent = "Password must contain at least 8 characters.";
+        message.style.color = "red";
+        return;
+    }
+
+    message.textContent = "Checking login details...";
+    message.style.color = "blue";
+
+    try {
+        const response = await fetch("http://localhost:3000/api/auth/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                account_number: account,
+                password: pass
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            message.textContent = data.message || "Login failed.";
+            message.style.color = "red";
+            return;
+        }
+
+        // Save JWT token for this browser session
+        sessionStorage.setItem("token", data.token);
+
+        message.textContent = "Login Successful! Redirecting...";
+        message.style.color = "green";
+
+        window.location.href = "Dashboard.html";
+
+    } catch (error) {
+        console.error("Login Error:", error);
+
+        message.textContent = "Unable to connect to server.";
+        message.style.color = "red";
+    }
+});
+        </script>
+    </body>
+</html>

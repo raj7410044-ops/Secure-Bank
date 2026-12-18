@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Transfer | Secure Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="MoneyTransfer.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <img src="Securebank.png" alt="Secure Bank">
+            <h1>Secure Bank</h1>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="Accounts.html">Accounts</a>
+            <a href="Services.html">Services</a>
+            <a href="About.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- MAIN TRANSFER SECTION -->
+    <section class="transfer-section">
+        <div class="transfer-header">
+            <span class="badge-top">INSTANT TRANSFER</span>
+            <h1>Transfer Money Securely</h1>
+            <p>Send money to any Secure Bank account instantly with bank-grade encryption.</p>
+        </div>
+
+        <div class="transfer-container">
+
+            <!-- LEFT: FORM -->
+            <div class="transfer-form-box">
+                <h2><i class="fas fa-paper-plane"></i> Enter Transfer Details</h2>
+
+                <form id="transferForm">
+                    <div class="input-group">
+                        <label>Sender Account Number</label>
+                        <input type="text" id="fromAccount" placeholder="Enter your account number" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Sender Full Name</label>
+                        <input type="text" id="senderName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Sender Mobile Number</label>
+                        <input type="tel" id="senderPhone" pattern="[0-9]{10}" placeholder="10-digit mobile number" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Receiver Account Number</label>
+                        <input type="text" id="toAccount" placeholder="Enter receiver account number" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Transfer Amount (₹)</label>
+                        <input type="number" id="amount" min="1" placeholder="Enter amount" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Remarks (Optional)</label>
+                        <input type="text" id="remarks" placeholder="e.g. Rent, Loan EMI">
+                    </div>
+
+                    <button type="submit" id="transferBtn">
+                        <i class="fas fa-lock"></i> Transfer Money
+                    </button>
+                </form>
+            </div>
+
+            <!-- RIGHT: INFO -->
+            <div class="transfer-info-box">
+                <h3>Why Transfer With Us?</h3>
+                <div class="info-item">
+                    <i class="fas fa-bolt"></i>
+                    <div>
+                        <h4>Instant Transfer</h4>
+                        <p>Money reaches the receiver account in real-time.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-shield-halved"></i>
+                    <div>
+                        <h4>100% Secure</h4>
+                        <p>Every transaction is encrypted and verified.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h4>24/7 Available</h4>
+                        <p>Transfer any time, day or night, without limits.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-receipt"></i>
+                    <div>
+                        <h4>Reference Number</h4>
+                        <p>Get an instant transaction reference for every transfer.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="MoneyTransfer.js"></script>
+</body>
+</html>

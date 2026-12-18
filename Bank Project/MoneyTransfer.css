@@ -1,0 +1,287 @@
+/* ================= GLOBAL ================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #1e293b;
+}
+
+/* ================= HEADER ================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: linear-gradient(90deg, #0b1f3a, #123c69);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: white;
+    padding: 4px;
+}
+
+.logo h1 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #dbeafe;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #ffd700;
+    color: #0b1f3a;
+}
+
+/* ================= TRANSFER SECTION ================= */
+.transfer-section {
+    min-height: 85vh;
+    padding: 60px 8%;
+    background: linear-gradient(135deg, #081529, #0b1f3a 45%, #123c69);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.transfer-section::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.12), transparent 70%);
+    top: -150px;
+    right: -150px;
+    border-radius: 50%;
+}
+
+.transfer-header {
+    text-align: center;
+    margin-bottom: 45px;
+    position: relative;
+    z-index: 2;
+}
+
+.badge-top {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(255, 215, 0, 0.15);
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    color: #ffd700;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    border-radius: 30px;
+    margin-bottom: 12px;
+}
+
+.transfer-header h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.5);
+}
+
+.transfer-header p {
+    color: #cbd5e1;
+    font-size: 16px;
+}
+
+/* ================= CONTAINER ================= */
+.transfer-container {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 35px;
+    max-width: 1150px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* FORM BOX */
+.transfer-form-box {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 22px;
+    padding: 35px 30px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+.transfer-form-box h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: #ffd700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13.5px;
+    color: #e2e8f0;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+    font-size: 14.5px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input::placeholder {
+    color: #94a3b8;
+}
+
+.input-group input:focus {
+    border-color: #ffd700;
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.18);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+#transferBtn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ffd700, #ffb700);
+    color: #0b1f3a;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 8px 22px rgba(255, 200, 0, 0.4);
+    transition: 0.3s;
+}
+
+#transferBtn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(255, 200, 0, 0.65);
+}
+
+#transferBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* INFO BOX */
+.transfer-info-box {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 22px;
+    padding: 35px 28px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+.transfer-info-box h3 {
+    font-size: 20px;
+    margin-bottom: 22px;
+    color: #ffd700;
+}
+
+.info-item {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+}
+
+.info-item i {
+    font-size: 20px;
+    color: #ffd700;
+    background: rgba(255, 215, 0, 0.12);
+    width: 45px;
+    height: 45px;
+    line-height: 45px;
+    text-align: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    flex-shrink: 0;
+}
+
+.info-item h4 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.info-item p {
+    font-size: 13.5px;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .transfer-container {
+        grid-template-columns: 1fr;
+    }
+
+    .transfer-header h1 {
+        font-size: 32px;
+    }
+
+    .transfer-section {
+        padding: 50px 20px;
+    }
+}

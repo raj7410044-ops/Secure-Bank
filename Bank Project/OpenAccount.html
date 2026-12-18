@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open New Account - Secure Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="OpenAccount.css">
+
+    <style>
+        /* ================= GLOBAL ================= */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.12), transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(255, 215, 0, 0.1), transparent 45%),
+                linear-gradient(135deg, #060f1e, #0b1f3a 55%, #123c69);
+            min-height: 100vh;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        /* ================= MAIN LAYOUT ================= */
+        .account-popup {
+            display: grid;
+            grid-template-columns: 0.9fr 1.3fr;
+            gap: 40px;
+            max-width: 1150px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        /* ================= LEFT INFO PANEL ================= */
+        .info-panel {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 22px;
+            padding: 38px 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+            position: sticky;
+            top: 30px;
+        }
+
+        .info-panel .badge-top {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #38bdf8;
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            border-radius: 30px;
+            margin-bottom: 14px;
+        }
+
+        .info-panel h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .info-panel h2 span {
+            color: #ffd700;
+        }
+
+        .info-panel p {
+            color: #94a3b8;
+            font-size: 14.5px;
+            line-height: 1.7;
+            margin-bottom: 26px;
+        }
+
+        .info-points {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .info-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .info-point i {
+            font-size: 18px;
+            color: #38bdf8;
+            width: 42px;
+            height: 42px;
+            line-height: 42px;
+            text-align: center;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .info-point h4 {
+            font-size: 15.5px;
+            margin-bottom: 2px;
+        }
+
+        .info-point p {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin: 0;
+        }
+
+        /* ================= RIGHT FORM CARD ================= */
+        .popup-content {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 24px;
+            padding: 38px 32px;
+            box-shadow: 0 25px 55px rgba(0, 0, 0, 0.5);
+        }
+
+        .popup-content h2 {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .popup-content > p {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 14.5px;
+            margin-bottom: 20px;
+        }
+
+        .popup-content h3 {
+            color: #38bdf8;
+            font-size: 16.5px;
+            font-weight: 600;
+            margin: 26px 0 12px;
+            padding-left: 12px;
+            border-left: 4px solid #ffd700;
+            letter-spacing: 0.5px;
+        }
+
+        /* INPUTS */
+        .popup-content input,
+        .popup-content select,
+        .popup-content textarea {
+            width: 100%;
+            padding: 13px 16px;
+            margin: 7px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            color: white;
+            font-size: 14.5px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .popup-content input::placeholder,
+        .popup-content textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        .popup-content input:focus,
+        .popup-content select:focus,
+        .popup-content textarea:focus {
+            border-color: #ffd700;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.18);
+        }
+
+        .popup-content select option {
+            background: #0b1f3a;
+            color: white;
+        }
+
+        .popup-content textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        /* Date input calendar icon white */
+        .popup-content input[type="date"] {
+            color-scheme: dark;
+        }
+
+        /* SUBMIT BUTTON (3D GOLDEN) */
+        .popup-content button[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(180deg, #ffd700, #eab308);
+            color: #0b1f3a;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 26px;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transition: all 0.25s ease;
+            box-shadow:
+                0 6px 0 #b48400,
+                0 10px 25px rgba(255, 200, 0, 0.4);
+        }
+
+        .popup-content button[type="submit"]:hover {
+            background: linear-gradient(180deg, #ffe44d, #ffd700);
+            transform: translateY(-2px);
+            box-shadow:
+                0 8px 0 #b48400,
+                0 14px 30px rgba(255, 200, 0, 0.55);
+        }
+
+        .popup-content button[type="submit"]:active {
+            transform: translateY(4px);
+            box-shadow:
+                0 2px 0 #b48400,
+                0 5px 12px rgba(255, 200, 0, 0.3);
+        }
+
+        .popup-content button[type="submit"]:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* RESULT MESSAGE */
+        #resultMessage {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14.5px;
+            font-weight: 500;
+            color: #4ade80;
+            min-height: 22px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 900px) {
+            .account-popup {
+                grid-template-columns: 1fr;
+            }
+
+            .info-panel {
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Main Account Form -->
+    <div class="account-popup">
+
+        <!-- LEFT INFO PANEL -->
+        <div class="info-panel">
+            <span class="badge-top">DIGITAL ONBOARDING</span>
+            <h2>Open Your <span>Secure Bank</span> Account</h2>
+            <p>Complete the form to create your account instantly. 100% paperless, secure, and verified in real-time.</p>
+
+            <div class="info-points">
+                <div class="info-point">
+                    <i class="fas fa-bolt"></i>
+                    <div>
+                        <h4>Instant Activation</h4>
+                        <p>Account ready in under 2 minutes.</p>
+                    </div>
+                </div>
+                <div class="info-point">
+                    <i class="fas fa-shield-halved"></i>
+                    <div>
+                        <h4>Bank-Grade Security</h4>
+                        <p>256-bit SSL encrypted data protection.</p>
+                    </div>
+                </div>
+                <div class="info-point">
+                    <i class="fas fa-wallet"></i>
+                    <div>
+                        <h4>Zero Minimum Balance</h4>
+                        <p>Start banking with as little as ₹0.</p>
+                    </div>
+                </div>
+                <div class="info-point">
+                    <i class="fas fa-headset"></i>
+                    <div>
+                        <h4>24/7 Support</h4>
+                        <p>Our team is always here to help you.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT FORM CARD -->
+        <div class="popup-content">
+            <h2>Open New Account</h2>
+            <p>Fill in your details to create an account</p>
+
+            <form id="accountForm">
+
+                <!-- Personal Details -->
+                <h3>Personal Details</h3>
+
+                <input type="text" name="full_name" placeholder="Full Name" required>
+                <input type="date" name="date_of_birth" required>
+
+                <select name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <input type="tel" name="phone" placeholder="Mobile Number" pattern="[0-9]{10}" maxlength="10" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+
+                <!-- Address Details -->
+                <h3>Address Details</h3>
+
+                <textarea name="full_address" placeholder="Full Address" required></textarea>
+                <input type="text" name="city" placeholder="City" required>
+                <input type="text" name="state" placeholder="State" required>
+                <input type="text" name="pin_code" placeholder="PIN Code" pattern="[0-9]{6}" maxlength="6" required>
+
+                <!-- Account Details -->
+                <h3>Account Details</h3>
+
+                <select name="account_type" required>
+                    <option value="">Select Account</option>
+                    <option value="Savings">Savings Account</option>
+                    <option value="Current">Current Account</option>
+                </select>
+
+                <input type="number" name="initial_deposit" placeholder="Initial Deposit Amount" min="0" step="0.01" required>
+                <input type="text" name="nominee_name" placeholder="Nominee Name" required>
+
+                <!-- Security Details -->
+                <h3>Security Details</h3>
+
+                <input type="password" name="password" placeholder="Create Password" minlength="8" required>
+                <input type="password" name="confirm_password" placeholder="Confirm Password" minlength="8" required>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitBtn">Submit Application</button>
+
+                <p id="resultMessage"></p>
+            </form>
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript (Bilkul Same Logic) -->
+    <script>
+        const accountForm = document.getElementById("accountForm");
+        const submitBtn = document.getElementById("submitBtn");
+        const resultMessage = document.getElementById("resultMessage");
+
+        accountForm.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            resultMessage.textContent = "";
+
+            const formData = new FormData(accountForm);
+            const password = formData.get("password");
+            const confirmPassword = formData.get("confirm_password");
+
+            // Password Check
+            if (password !== confirmPassword) {
+                resultMessage.style.color = "#f87171";
+                resultMessage.textContent = "Passwords do not match!";
+                return;
+            }
+
+            const customerData = Object.fromEntries(formData.entries());
+
+            try {
+                submitBtn.disabled = true;
+                submitBtn.textContent = "Creating Account...";
+
+                const response = await fetch("http://localhost:3000/api/auth/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(customerData)
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Registration Failed");
+                }
+
+                resultMessage.style.color = "#4ade80";
+                resultMessage.textContent = "✅ Account Created Successfully! Your Account Number is: " + data.account_number;
+
+                accountForm.reset();
+            }
+            catch (error) {
+                resultMessage.style.color = "#f87171";
+                resultMessage.textContent = error.message || "Unable to connect to server.";
+            }
+            finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Submit Application";
+            }
+        });
+    </script>
+
+</body>
+</html>

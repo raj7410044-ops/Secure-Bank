@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Bank - Admin Dashboard</title>
+    <link rel="stylesheet" href="AdminDashboard.css">
+</head>
+<body>
+
+    <header>
+        <h1>SECURE BANK</h1>
+        <h2>Admin Dashboard</h2>
+        <button id="logoutBtn">Logout</button>
+    </header>
+
+    <main>
+
+        <!-- Dashboard Statistics -->
+        <section class="dashboard-stats">
+            <div class="stat-card">
+                <h3>Total Customers</h3>
+                <p id="totalCustomers">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Active Customers</h3>
+                <p id="activeCustomers">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Inactive Customers</h3>
+                <p id="inactiveCustomers">0</p>
+            </div>
+        </section>
+
+        <!-- Customer Management -->
+        <section class="customer-section">
+
+            <h2>Customer Management</h2>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchAccount"
+                    placeholder="Enter Account Number"
+                >
+
+                <button id="searchBtn">Search</button>
+                <button id="showAllBtn">Show All</button>
+            </div>
+
+            <div id="message"></div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Account Number</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Account Type</th>
+                            <th>Balance</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="customerTableBody">
+                        <tr>
+                            <td colspan="8">Loading Customers...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Deleted Customers -->
+        <section class="customer-section deleted-customer-section">
+
+            <h2>Deleted Customers</h2>
+
+            <button id="showDeletedBtn">
+                Show Deleted Customers
+            </button>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Account Number</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="deletedCustomerTableBody">
+                        <tr>
+                            <td colspan="5">
+                                Click Show Deleted Customers
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+      <!-- Admin Transaction Management -->
+<section class="customer-section transaction-section">
+
+    <h2>Transaction Management</h2>
+
+    <!-- Transaction Filters -->
+    <div class="transaction-filters">
+
+        <button class="transaction-filter active" data-type="All">
+            All Transactions
+        </button>
+
+        <button class="transaction-filter" data-type="Deposit">
+            Deposits
+        </button>
+
+        <button class="transaction-filter" data-type="Withdrawal">
+            Withdrawals
+        </button>
+
+        <button class="transaction-filter" data-type="Transfer">
+            Transfers
+        </button>
+
+    </div>
+
+    <!-- Customer Transaction History -->
+    <div class="search-box">
+
+        <input
+            type="number"
+            id="transactionCustomerId"
+            placeholder="Enter Customer ID"
+            min="1"
+        >
+
+        <button id="customerTransactionBtn">
+            Search History
+        </button>
+
+        <button id="allTransactionsBtn">
+            Show All Transactions
+        </button>
+
+    </div>
+
+    <div id="transactionMessage"></div>
+
+    <!-- Transactions Table -->
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>From Account</th>
+                    <th>To Account</th>
+                    <th>Sender Name</th>
+                    <th>Sender Phone</th>
+                    <th>Receiver Name</th>
+                    <th>Status</th>
+                    <th>Reference Number</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="transactionTableBody">
+
+                <tr>
+                    <td colspan="12">
+                        Click Show All Transactions
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- Admin Loan Management -->
+<section class="customer-section loan-management-section">
+
+    <h2>Loan Management</h2>
+
+    <div id="loanMessage"></div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Loan ID</th>
+                    <th>Customer ID</th>
+                    <th>Customer Name</th>
+                    <th>Account Number</th>
+                    <th>Loan Type</th>
+                    <th>Loan Amount</th>
+                    <th>Interest Rate</th>
+                    <th>Tenure</th>
+                    <th>Loan Status</th>
+                    <th>Applied Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="loanTableBody">
+                <tr>
+                    <td colspan="11">
+                        Click Load Loans to View Applications
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <button type="button" id="loadLoansBtn">
+        Load All Loans
+    </button>
+
+</section>
+<!-- Admin Subscription Management -->
+<section class="customer-section subscription-section">
+
+    <h2>Premium Subscription Management</h2>
+
+    <div id="subscriptionMessage"></div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Sub ID</th>
+                    <th>Customer Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Account No.</th>
+                    <th>Plan</th>
+                    <th>Price</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th>Subscribed Date</th>
+                </tr>
+            </thead>
+            <tbody id="subscriptionTableBody">
+                <tr>
+                    <td colspan="10">Click Load Subscriptions to View Plans</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <button type="button" id="loadSubscriptionsBtn" class="load-btn">
+        Load All Subscriptions
+    </button>
+
+</section>
+
+      <!-- Admin Customer Contact Messages -->
+<section class="customer-section contact-messages-section">
+
+    <h2>Customer Messages / Complaints</h2>
+
+    <div id="contactMessageStatus"></div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Msg ID</th>
+                    <th>Customer Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Received Date</th>
+                </tr>
+            </thead>
+            <tbody id="contactMessagesTableBody">
+                <tr>
+                    <td colspan="7">Click Load Messages to View Customer Queries</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <button type="button" id="loadContactMessagesBtn">
+        Load Customer Messages
+    </button>
+
+</section>
+
+    </main>
+
+
+    <!-- Edit Customer Modal -->
+<div id="editCustomerModal" class="edit-modal">
+    <div class="edit-modal-content">
+
+        <h2>Edit Customer Details</h2>
+
+        <form id="editCustomerForm">
+
+            <input type="hidden" id="editCustomerId">
+
+            <label>Full Name</label>
+            <input type="text" id="editFullName" required>
+
+            <label>Email</label>
+            <input type="email" id="editEmail" required>
+
+            <label>Phone</label>
+            <input type="text" id="editPhone" required>
+
+            <label>Full Address</label>
+            <textarea id="editAddress" required></textarea>
+
+            <label>City</label>
+            <input type="text" id="editCity" required>
+
+            <label>State</label>
+            <input type="text" id="editState" required>
+
+            <label>PIN Code</label>
+            <input type="text" id="editPinCode" required>
+
+            <div class="edit-modal-actions">
+                <button type="submit">Save Changes</button>
+                <button type="button" id="closeEditModal">Cancel</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+      <!-- View Customer Modal -->
+<div id="viewCustomerModal" class="edit-modal">
+    <div class="edit-modal-content">
+
+        <h2>Customer Profile</h2>
+
+        <div class="customer-profile-details">
+            <p><strong>Customer ID:</strong> <span id="viewCustomerId"></span></p>
+            <p><strong>Full Name:</strong> <span id="viewFullName"></span></p>
+            <p><strong>Account Number:</strong> <span id="viewAccountNumber"></span></p>
+            <p><strong>Email:</strong> <span id="viewEmail"></span></p>
+            <p><strong>Phone:</strong> <span id="viewPhone"></span></p>
+            <p><strong>Account Type:</strong> <span id="viewAccountType"></span></p>
+            <p><strong>Balance:</strong> ₹<span id="viewBalance"></span></p>
+            <p><strong>Address:</strong> <span id="viewAddress"></span></p>
+            <p><strong>City:</strong> <span id="viewCity"></span></p>
+            <p><strong>State:</strong> <span id="viewState"></span></p>
+            <p><strong>PIN Code:</strong> <span id="viewPinCode"></span></p>
+            <p><strong>Account Status:</strong> <span id="viewStatus"></span></p>
+        </div>
+
+        <div class="edit-modal-actions">
+            <button type="button" id="closeViewModal">Close</button>
+        </div>
+
+    </div>
+</div>
+    <!-- View Transaction Details Modal -->
+<div id="viewTransactionModal" class="edit-modal">
+
+    <div class="edit-modal-content">
+
+        <h2>Transaction Details</h2>
+
+        <div class="customer-profile-details">
+
+            <p><strong>Transaction ID:</strong> <span id="detailTransactionId"></span></p>
+
+            <p><strong>Reference Number:</strong> <span id="detailReferenceNumber"></span></p>
+
+            <p><strong>Transaction Type:</strong> <span id="detailTransactionType"></span></p>
+
+            <p><strong>Amount:</strong> ₹<span id="detailAmount"></span></p>
+
+            <p><strong>Sender Name:</strong> <span id="detailSenderName"></span></p>
+
+            <p><strong>From Account:</strong> <span id="detailFromAccount"></span></p>
+
+            <p><strong>Receiver Name:</strong> <span id="detailReceiverName"></span></p>
+
+            <p><strong>To Account:</strong> <span id="detailToAccount"></span></p>
+
+            <p><strong>Status:</strong> <span id="detailStatus"></span></p>
+
+            <p><strong>Date:</strong> <span id="detailDate"></span></p>
+
+        </div>
+
+        <div class="edit-modal-actions">
+            <button type="button" id="closeTransactionModal">
+                Close
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- View Loan Details Modal -->
+<div id="viewLoanModal" class="edit-modal">
+
+    <div class="edit-modal-content">
+
+        <h2>Loan Details</h2>
+
+        <div class="customer-profile-details">
+
+            <h3>Customer Information</h3>
+
+            <p><strong>Customer ID:</strong>
+                <span id="detailLoanCustomerId"></span>
+            </p>
+
+            <p><strong>Customer Name:</strong>
+                <span id="detailLoanCustomerName"></span>
+            </p>
+
+            <p><strong>Account Number:</strong>
+                <span id="detailLoanAccountNumber"></span>
+            </p>
+
+            <h3>Loan Information</h3>
+
+            <p><strong>Loan ID:</strong>
+                <span id="detailLoanId"></span>
+            </p>
+
+            <p><strong>Loan Type:</strong>
+                <span id="detailLoanType"></span>
+            </p>
+
+            <p><strong>Loan Amount:</strong>
+                ₹<span id="detailLoanAmount"></span>
+            </p>
+
+            <p><strong>Interest Rate:</strong>
+                <span id="detailLoanInterest"></span>%
+            </p>
+
+            <p><strong>Tenure:</strong>
+                <span id="detailLoanTenure"></span> Months
+            </p>
+
+            <p><strong>Loan Purpose:</strong>
+                <span id="detailLoanPurpose"></span>
+            </p>
+
+            <p><strong>Loan Status:</strong>
+                <span id="detailLoanStatus"></span>
+            </p>
+
+            <p><strong>Applied Date:</strong>
+                <span id="detailLoanDate"></span>
+            </p>
+
+        </div>
+
+        <div class="edit-modal-actions">
+
+            <button type="button" id="closeLoanModal">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+    <script src="AdminDashboard.js"></script>
+   
+</body>
+</html>
