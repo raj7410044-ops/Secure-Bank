@@ -115,7 +115,7 @@ async function loadDashboard() {
 
     try {
         const response = await fetch(
-            "http://localhost:30000/api/auth/dashboard",
+            "https://secure-bank-backend-4ayn.onrender.com0/api/auth/dashboard",
             {
                 method: "GET",
                 headers: {
@@ -167,7 +167,7 @@ async function logout() {
     const token = sessionStorage.getItem("token");
 
     try {
-        await fetch("http://localhost:30000/api/auth/logout", {
+        await fetch("https://secure-bank-backend-4ayn.onrender.com0/api/auth/logout", {
             method: "POST",
             headers: {
                 "Authorization": "Bearer " + token

@@ -30,7 +30,7 @@ adminLoginForm.addEventListener("submit", async function (e) {
         loginBtn.disabled = true;
         loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
 
-        const response = await fetch("http://localhost:3000/api/admin/login", {
+        const response = await fetch("https://secure-bank-backend-4ayn.onrender.com/api/admin/login", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
