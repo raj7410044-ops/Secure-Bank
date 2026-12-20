@@ -55,7 +55,7 @@ adminLoginForm.addEventListener("submit", async function (e) {
         loginMessage.textContent = "Login Successful! Redirecting...";
 
         setTimeout(() => {
-            window.location.href = "AdminDashboard.html";
+            window.location.href = "AdminDashBoard.html";
         }, 800);
 
     } catch (error) {
