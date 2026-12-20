@@ -149,7 +149,7 @@ loanForm.addEventListener("submit", async function (event) {
         submitBtn.disabled = true;
         submitBtn.textContent = "Submitting...";
 
-        const response = await fetch("http://localhost:3000/api/loans/apply-public", {
+        const response = await fetch("https://secure-bank-backend-4ayn.onrender.com0/api/loans/apply-public", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
