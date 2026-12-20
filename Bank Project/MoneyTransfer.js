@@ -36,7 +36,7 @@ transferForm.addEventListener("submit", async function (event) {
         transferBtn.disabled = true;
         transferBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
 
-        const response = await fetch("https://secure-bank-backend-4ayn.onrender.com0/api/transactions/public-transfer", {
+        const response = await fetch("http://localhost:30000/api/transactions/public-transfer", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

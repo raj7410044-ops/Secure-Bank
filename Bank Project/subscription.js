@@ -50,7 +50,7 @@ form.addEventListener("submit", async function (e) {
     }
 
     try {
-        const response = await fetch("https://secure-bank-backend-4ayn.onrender.com0/api/subscriptions/subscribe", {
+        const response = await fetch("http://localhost:30000/api/subscriptions/subscribe", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
