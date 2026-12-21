@@ -556,3 +556,148 @@ td button:hover {
         text-align: center;
     }
 }
+
+
+/* ================= MOBILE RESPONSIVE ================= */
+@media (max-width: 768px) {
+    main {
+        padding: 15px;
+    }
+
+    header {
+        padding: 15px 20px;
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    header h1 {
+        font-size: 20px;
+        letter-spacing: 1px;
+    }
+
+    header h2 {
+        font-size: 16px;
+    }
+
+    #logoutBtn {
+        padding: 8px 18px;
+        font-size: 13px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .stat-card h3 {
+        font-size: 12px;
+    }
+
+    .stat-card p {
+        font-size: 26px;
+    }
+
+    .customer-section {
+        padding: 18px 15px;
+    }
+
+    .customer-section h2 {
+        font-size: 18px;
+        margin-bottom: 15px;
+        padding-left: 10px;
+    }
+
+    .search-box {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .search-box input {
+        min-width: 100%;
+        padding: 10px 14px;
+        font-size: 13.5px;
+    }
+
+    .search-box button {
+        padding: 10px 14px;
+        font-size: 13px;
+        width: 100%;
+    }
+
+    /* Table ko mobile pe scrollable banao */
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        min-width: 600px;
+        font-size: 12px;
+    }
+
+    th {
+        font-size: 11px;
+        padding: 10px 8px;
+        white-space: nowrap;
+    }
+
+    td {
+        font-size: 12px;
+        padding: 10px 8px;
+    }
+
+    td button {
+        padding: 5px 8px;
+        font-size: 10.5px;
+        margin: 1px;
+    }
+
+    /* Buttons */
+    #loadLoansBtn,
+    #loadSubscriptionsBtn,
+    #loadContactMessagesBtn {
+        padding: 11px 22px;
+        font-size: 13px;
+    }
+
+    #showDeletedBtn {
+        padding: 11px 20px;
+        font-size: 13px;
+    }
+
+    /* Transaction filters */
+    .transaction-section .transaction-filters {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .transaction-section .transaction-filter {
+        padding: 9px 14px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .stat-card p {
+        font-size: 22px;
+    }
+
+    .customer-section h2 {
+        font-size: 16px;
+    }
+
+    table {
+        min-width: 550px;
+    }
+
+    th, td {
+        font-size: 11px;
+        padding: 8px 6px;
+    }
+}
