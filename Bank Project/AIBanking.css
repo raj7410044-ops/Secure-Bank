@@ -605,3 +605,63 @@ nav a:hover {
     color: #94a3b8;
     font-size: 13px;
 }
+
+
+/* ================= MOBILE CHAT FIX ================= */
+@media (max-width: 600px) {
+    .ai-chat-section {
+        padding: 40px 12px;
+    }
+
+    .chat-window {
+        max-width: 100%;
+        border-radius: 18px;
+    }
+
+    .chat-header {
+        padding: 14px 16px;
+    }
+
+    .chat-header h4 {
+        font-size: 15px;
+    }
+
+    .chat-account-bar {
+        padding: 10px 12px;
+    }
+
+    .chat-account-bar input {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+
+    .chat-body {
+        padding: 14px 12px;
+        max-height: 300px;
+    }
+
+    .chat-msg {
+        max-width: 88%;
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .chat-input {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .chat-input input {
+        padding: 10px 14px;
+        font-size: 13px;
+        min-width: 0;
+        flex: 1;
+    }
+
+    .chat-input button {
+        width: 44px;
+        height: 44px;
+        font-size: 15px;
+        flex-shrink: 0;
+    }
+}

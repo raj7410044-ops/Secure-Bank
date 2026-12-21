@@ -541,33 +541,64 @@ td button:hover {
 }
 
 
-/* ================= MOBILE RESPONSIVE ================= */
+/* ================= MOBILE OPTIMIZED ================= */
 @media (max-width: 768px) {
-    main {
-        padding: 15px;
+
+    /* Table container ko horizontally scrollable banao */
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 12px;
+        padding-bottom: 8px;
     }
 
-    header {
-        padding: 15px 20px;
+    /* Table ka minimum width set karo taaki columns squeeze na hon */
+    table {
+        min-width: 750px;
+        font-size: 12px;
+    }
+
+    th {
+        font-size: 11px;
+        padding: 10px 8px;
+        white-space: nowrap;
+        background: linear-gradient(90deg, #123c69, #1d4ed8);
+    }
+
+    td {
+        font-size: 12px;
+        padding: 10px 8px;
+        white-space: nowrap;
+    }
+
+    /* Actions column ke buttons ek line mein (compact) */
+    td button {
+        padding: 5px 8px;
+        font-size: 10.5px;
+        margin: 1px;
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+    /* Search box */
+    .search-box {
         flex-direction: column;
-        text-align: center;
-        gap: 10px;
+        gap: 8px;
     }
 
-    header h1 {
-        font-size: 20px;
-        letter-spacing: 1px;
-    }
-
-    header h2 {
-        font-size: 16px;
-    }
-
-    #logoutBtn {
-        padding: 8px 18px;
+    .search-box input {
+        min-width: 100%;
+        padding: 10px 12px;
         font-size: 13px;
     }
 
+    .search-box button {
+        padding: 10px 14px;
+        font-size: 13px;
+        width: 100%;
+    }
+
+    /* Stats cards */
     .dashboard-stats {
         grid-template-columns: 1fr;
         gap: 12px;
@@ -586,6 +617,28 @@ td button:hover {
         font-size: 26px;
     }
 
+    /* Header */
+    header {
+        padding: 15px 20px;
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    header h2 {
+        font-size: 16px;
+    }
+
+    #logoutBtn {
+        padding: 8px 18px;
+        font-size: 13px;
+    }
+
+    /* Section headings */
     .customer-section {
         padding: 18px 15px;
     }
@@ -596,52 +649,7 @@ td button:hover {
         padding-left: 10px;
     }
 
-    .search-box {
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .search-box input {
-        min-width: 100%;
-        padding: 10px 14px;
-        font-size: 13.5px;
-    }
-
-    .search-box button {
-        padding: 10px 14px;
-        font-size: 13px;
-        width: 100%;
-    }
-
-    /* Table ko mobile pe scrollable banao */
-    .table-container {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    table {
-        min-width: 600px;
-        font-size: 12px;
-    }
-
-    th {
-        font-size: 11px;
-        padding: 10px 8px;
-        white-space: nowrap;
-    }
-
-    td {
-        font-size: 12px;
-        padding: 10px 8px;
-    }
-
-    td button {
-        padding: 5px 8px;
-        font-size: 10.5px;
-        margin: 1px;
-    }
-
-    /* Buttons */
+    /* Load buttons */
     #loadLoansBtn,
     #loadSubscriptionsBtn,
     #loadContactMessagesBtn {
@@ -667,20 +675,17 @@ td button:hover {
 }
 
 @media (max-width: 480px) {
-    .stat-card p {
-        font-size: 22px;
-    }
-
-    .customer-section h2 {
-        font-size: 16px;
-    }
-
     table {
-        min-width: 550px;
+        min-width: 680px;
     }
 
     th, td {
         font-size: 11px;
         padding: 8px 6px;
+    }
+
+    td button {
+        padding: 4px 7px;
+        font-size: 10px;
     }
 }
