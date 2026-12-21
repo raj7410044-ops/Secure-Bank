@@ -18,6 +18,7 @@ function addMessage(text, sender) {
     chatBody.scrollTop = chatBody.scrollHeight;
 }
 
+
 // Send message to backend
 async function sendMessage() {
     const message = chatInput.value.trim();
@@ -35,7 +36,7 @@ async function sendMessage() {
     chatBody.scrollTop = chatBody.scrollHeight;
 
     try {
-        const response = await fetch("http://localhost:30000/api/ai/chat", {
+        const response = await fetch("https://secure-bank-backend-4ayn.onrender.com/api/ai/chat", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({

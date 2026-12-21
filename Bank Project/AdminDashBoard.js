@@ -26,7 +26,7 @@ async function loadCustomers() {
 
     try {
         const response = await fetch(
-            "http://localhost:30000/api/admin/customers",
+            "https://secure-bank-backend-4ayn.onrender.com/api/admin/customers",
             {
                 method: "GET",
                 headers: {
@@ -158,7 +158,7 @@ document.getElementById("searchBtn").addEventListener("click", async function ()
 
     try {
         const response = await fetch(
-            `http://localhost:30000/api/admin/customers/account/${encodeURIComponent(accountNumber)}`,
+            `https://secure-bank-backend-4ayn.onrender.com/api/admin/customers/account/${encodeURIComponent(accountNumber)}`,
             {
                 method: "GET",
                 headers: {
@@ -224,7 +224,6 @@ document.getElementById("showAllBtn").addEventListener("click", function () {
 
 
 
-
 // Deactivate / Reactivate Customer Account
 document.getElementById("customerTableBody").addEventListener("click", async function (event) {
 
@@ -252,7 +251,7 @@ document.getElementById("customerTableBody").addEventListener("click", async fun
         button.disabled = true;
 
         const response = await fetch(
-            `http://localhost:30000/api/admin/customers/${customerId}/${action}`,
+            `https://secure-bank-backend-4ayn.onrender.com/api/admin/customers/${customerId}/${action}`,
             {
                 method: "PUT",
                 headers: {
@@ -305,7 +304,7 @@ document.getElementById("customerTableBody").addEventListener("click", async fun
         button.disabled = true;
 
         const response = await fetch(
-            `http://localhost:30000/api/admin/customers/${customerId}`,
+            `https://secure-bank-backend-4ayn.onrender.com/api/admin/customers/${customerId}`,
             {
                 method: "DELETE",
                 headers: {
@@ -343,7 +342,7 @@ async function loadDeletedCustomers() {
 
     try {
         const response = await fetch(
-            "http://localhost:30000/api/admin/customers/deleted",
+            "https://secure-bank-backend-4ayn.onrender.com/api/admin/customers/deleted",
             {
                 method: "GET",
                 headers: {
@@ -430,7 +429,7 @@ document.getElementById("deletedCustomerTableBody").addEventListener("click", as
         button.disabled = true;
 
         const response = await fetch(
-            `http://localhost:30000/api/admin/customers/${customerId}/restore`,
+            `https://secure-bank-backend-4ayn.onrender.com/api/admin/customers/${customerId}/restore`,
             {
                 method: "PUT",
                 headers: {
@@ -473,7 +472,7 @@ document.getElementById("customerTableBody").addEventListener("click", async fun
 
     try {
         const response = await fetch(
-            `http://localhost:30000/api/admin/customers/${customerId}`,
+            `https://secure-bank-backend-4ayn.onrender.com/api/admin/customers/${customerId}`,
             {
                 method: "GET",
                 headers: {
@@ -532,7 +531,7 @@ document.getElementById("editCustomerForm").addEventListener("submit", async fun
 
     try {
         const response = await fetch(
-            `http://localhost:30000/api/admin/customers/${customerId}`,
+            `https://secure-bank-backend-4ayn.onrender.com/api/admin/customers/${customerId}`,
             {
                 method: "PUT",
                 headers: {
@@ -574,7 +573,7 @@ document.getElementById("customerTableBody").addEventListener("click", async fun
 
     try {
         const response = await fetch(
-            `http://localhost:30000/api/admin/customers/${customerId}`,
+            `https://secure-bank-backend-4ayn.onrender.com/api/admin/customers/${customerId}`,
             {
                 method: "GET",
                 headers: {
@@ -733,7 +732,7 @@ async function loadAllTransactions() {
         `;
             
         const response = await fetch(
-            "http://localhost:30000/api/admin/transactions",
+            "https://secure-bank-backend-4ayn.onrender.com/api/admin/transactions",
             {
                 method: "GET",
                 headers: {
@@ -842,7 +841,7 @@ document.getElementById("customerTransactionBtn")
             `;
          
             const response = await fetch(
-                `http://localhost:30000/api/admin/transactions/customer/${encodeURIComponent(customerId)}`,
+                `https://secure-bank-backend-4ayn.onrender.com/api/admin/transactions/customer/${encodeURIComponent(customerId)}`,
                 {
                     method: "GET",
                     headers: {
@@ -902,7 +901,7 @@ async function loadAllLoans() {
         `;
 
         const response = await fetch(
-            "http://localhost:30000/api/admin/loans",
+            "https://secure-bank-backend-4ayn.onrender.com/api/admin/loans",
             {
                 method: "GET",
                 headers: {
@@ -1087,7 +1086,7 @@ async function updateLoanStatus(loanId, status) {
     try {
 
         const response = await fetch(
-            `http://localhost:30000/api/admin/loans/${loanId}/status`,
+            `https://secure-bank-backend-4ayn.onrender.com/api/admin/loans/${loanId}/status`,
             {
                 method: "PUT",
                 headers: {
@@ -1137,7 +1136,7 @@ async function loadAllSubscriptions() {
         `;
 
         const response = await fetch(
-            "http://localhost:30000/api/admin/subscriptions",
+            "https://secure-bank-backend-4ayn.onrender.com/api/admin/subscriptions",
             {
                 method: "GET",
                 headers: {
@@ -1229,7 +1228,7 @@ async function loadContactMessages() {
         `;
 
         const response = await fetch(
-            "http://localhost:30000/api/admin/contact-messages",
+            "https://secure-bank-backend-4ayn.onrender.com/api/admin/contact-messages",
             {
                 method: "GET",
                 headers: {
