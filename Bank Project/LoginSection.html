@@ -132,11 +132,11 @@ loginForm.addEventListener("submit", async function (e) {
 
         // Save JWT token for this browser session
         sessionStorage.setItem("token", data.token);
-
+        
         message.textContent = "Login Successful! Redirecting...";
         message.style.color = "green";
 
-        window.location.href = "Dashboard.html";
+        window.location.href = "DashBoard.html";
 
     } catch (error) {
         console.error("Login Error:", error);
