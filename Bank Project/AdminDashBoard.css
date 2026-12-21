@@ -540,23 +540,6 @@ td button:hover {
     border-radius: 30px;
 }
 
-/* ================= RESPONSIVE ================= */
-@media (max-width: 768px) {
-    main {
-        padding: 18px;
-    }
-
-    .dashboard-stats {
-        grid-template-columns: 1fr;
-    }
-
-    header {
-        padding: 18px;
-        justify-content: center;
-        text-align: center;
-    }
-}
-
 
 /* ================= MOBILE RESPONSIVE ================= */
 @media (max-width: 768px) {
