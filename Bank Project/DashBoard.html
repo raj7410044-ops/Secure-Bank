@@ -4,185 +4,494 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Secure Bank - Dashboard</title>
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
         body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            color: #1e293b;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.12), transparent 45%),
+                radial-gradient(circle at 90% 80%, rgba(255, 215, 0, 0.1), transparent 45%),
+                linear-gradient(135deg, #060f1e, #0b1f3a 55%, #123c69);
+            color: #e2e8f0;
+            min-height: 100vh;
         }
 
         header {
-            background: #0f172a;
-            color: white;
-            padding: 20px 30px;
+            background: rgba(11, 31, 58, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid rgba(255, 215, 0, 0.4);
+            padding: 18px 35px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
         }
+
+        header h2 {
+            color: #ffd700;
+            font-size: 22px;
+            letter-spacing: 1.5px;
+        }
+
+        .logout-btn {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(180deg, #ef4444, #dc2626);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s ease;
+            box-shadow: 0 5px 0 #991b1b, 0 8px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .logout-btn:hover { transform: translateY(-2px); }
+        .logout-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #991b1b; }
 
         .container {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 20px;
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
         }
 
-        .welcome {
-            margin-bottom: 25px;
+        .welcome { margin-bottom: 28px; text-align: center; }
+
+        .welcome h1 {
+            font-size: 34px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #ffffff, #38bdf8, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
         }
 
+        .welcome p { color: #94a3b8; font-size: 15px; }
+
+        /* BALANCE CARD */
         .balance-card {
-            background: linear-gradient(135deg, #0f766e, #0f172a);
-            color: white;
-            padding: 30px;
-            border-radius: 15px;
-            margin-bottom: 25px;
+            background: linear-gradient(135deg, rgba(30, 64, 115, 0.65), rgba(11, 31, 58, 0.9));
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 22px;
+            padding: 32px 34px;
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+        }
+
+        .balance-card::before {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.18), transparent 70%);
+            top: -80px;
+            right: -60px;
+            border-radius: 50%;
+        }
+
+        .balance-card p {
+            color: #94a3b8;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 2;
         }
 
         .balance-card h1 {
-            font-size: 32px;
+            font-size: 44px;
+            font-weight: 800;
+            color: #ffd700;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 4px 18px rgba(255, 215, 0, 0.3);
         }
 
-        .details {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
+        .balance-card .acc-number {
+            margin-top: 10px;
+            color: #cbd5e1;
+            font-size: 14px;
+            position: relative;
+            z-index: 2;
         }
 
-        .details p {
-            padding: 12px 0;
-            border-bottom: 1px solid #e2e8f0;
+        /* QUICK ACTIONS */
+        .quick-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            justify-content: center;
         }
 
-        button {
-            padding: 11px 20px;
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 26px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14.5px;
+            transition: 0.3s;
             border: none;
-            border-radius: 7px;
-            background: #dc2626;
-            color: white;
             cursor: pointer;
         }
 
-        #message {
-            color: #dc2626;
+        .action-btn.primary {
+            background: linear-gradient(135deg, #ffd700, #ffb700);
+            color: #0b1f3a;
+            box-shadow: 0 6px 20px rgba(255, 200, 0, 0.4);
+        }
+
+        .action-btn.primary:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(255, 200, 0, 0.6); }
+
+        .action-btn.secondary {
+            background: rgba(56, 189, 248, 0.12);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+        }
+
+        .action-btn.secondary:hover { background: #38bdf8; color: #060f1e; transform: translateY(-3px); }
+
+        /* SECTIONS */
+        .section-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 26px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+        }
+
+        .section-card h2 {
+            font-size: 22px;
+            font-weight: 600;
+            color: #38bdf8;
+            padding-left: 14px;
+            border-left: 4px solid #ffd700;
+            margin-bottom: 22px;
+        }
+
+        /* DETAILS ROWS */
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 14.5px;
+        }
+
+        .detail-row:last-child { border-bottom: none; }
+        .detail-row:nth-child(even) { background: rgba(255, 255, 255, 0.03); }
+        .detail-row span:first-child { color: #94a3b8; }
+        .detail-row span:last-child { color: #ffffff; font-weight: 600; }
+
+        /* TABLES */
+        .table-container { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th {
+            background: linear-gradient(90deg, #123c69, #1d4ed8);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 13px 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 13px 14px;
+            font-size: 13.5px;
+            color: #e2e8f0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        tbody tr { background: rgba(255, 255, 255, 0.03); transition: 0.25s; }
+        tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.055); }
+        tbody tr:hover { background: rgba(56, 189, 248, 0.12); }
+
+        .status-pending { color: #f59e0b; font-weight: 600; }
+        .status-approved { color: #22c55e; font-weight: 600; }
+        .status-rejected { color: #ef4444; font-weight: 600; }
+
+        #message { color: #f87171; text-align: center; margin-top: 12px; font-weight: 500; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; }
+            header h2 { font-size: 18px; }
+            .container { margin: 22px auto; }
+            .welcome h1 { font-size: 26px; }
+            .balance-card { padding: 24px 22px; }
+            .balance-card h1 { font-size: 34px; }
+            .section-card { padding: 20px 16px; }
+            .section-card h2 { font-size: 18px; }
+            .quick-actions { gap: 10px; }
+            .action-btn { padding: 11px 20px; font-size: 13px; width: 100%; justify-content: center; }
         }
     </style>
 </head>
-
 <body>
 
 <header>
-    <h2>🏦 Secure Bank</h2>
-    <button onclick="logout()">Logout</button>
+    <h2><i class="fas fa-building-columns"></i> Secure Bank</h2>
+    <button class="logout-btn" onclick="logout()">
+        <i class="fas fa-right-from-bracket"></i> Logout
+    </button>
 </header>
 
 <div class="container">
 
+    <!-- WELCOME -->
     <div class="welcome">
         <h1 id="customerName">Welcome!</h1>
         <p>Your Secure Bank Dashboard</p>
     </div>
 
+    <!-- BALANCE CARD -->
     <div class="balance-card">
         <p>Available Balance</p>
         <h1 id="balance">₹0.00</h1>
+        <div class="acc-number">
+            Account Number: <strong id="accountNumberTop">Loading...</strong>
+        </div>
     </div>
 
-    <div class="details">
-        <h2>Customer Details</h2>
+    <!-- QUICK ACTIONS -->
+    <div class="quick-actions">
+        <a href="MoneyTransfer.html" class="action-btn primary">
+            <i class="fas fa-paper-plane"></i> Transfer Money
+        </a>
+        <a href="Loan Application/LoanApplication.html?loan=personal" class="action-btn secondary">
+            <i class="fas fa-hand-holding-dollar"></i> Apply for Loan
+        </a>
+        <a href="index.html" class="action-btn secondary">
+            <i class="fas fa-house"></i> Home
+        </a>
+    </div>
 
-        <p>Customer ID: <strong id="customerId">Loading...</strong></p>
-        <p>Full Name: <strong id="fullName">Loading...</strong></p>
-        <p>Account Number: <strong id="accountNumber">Loading...</strong></p>
-        <p>Email: <strong id="email">Loading...</strong></p>
-        <p>Phone: <strong id="phone">Loading...</strong></p>
-
+    <!-- CUSTOMER DETAILS -->
+    <div class="section-card">
+        <h2><i class="fas fa-user"></i> Customer Details</h2>
+        <div class="detail-row"><span>Customer ID</span><span id="customerId">Loading...</span></div>
+        <div class="detail-row"><span>Full Name</span><span id="fullName">Loading...</span></div>
+        <div class="detail-row"><span>Account Number</span><span id="accountNumber">Loading...</span></div>
+        <div class="detail-row"><span>Email</span><span id="email">Loading...</span></div>
+        <div class="detail-row"><span>Phone</span><span id="phone">Loading...</span></div>
         <p id="message"></p>
+    </div>
+
+    <!-- RECENT TRANSACTIONS -->
+    <div class="section-card">
+        <h2><i class="fas fa-receipt"></i> Recent Transactions</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Description</th>
+                        <th>Reference</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionsBody">
+                    <tr><td colspan="5">Loading transactions...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- MY LOANS -->
+    <div class="section-card">
+        <h2><i class="fas fa-hand-holding-dollar"></i> My Loans</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Loan ID</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Tenure</th>
+                        <th>Status</th>
+                        <th>Applied Date</th>
+                    </tr>
+                </thead>
+                <tbody id="loansBody">
+                    <tr><td colspan="6">Loading loans...</td></tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
 </div>
 
 <script>
-async function loadDashboard() {
+    const API_BASE = "https://secure-bank-backend-4ayn.onrender.com";
 
-    const token = sessionStorage.getItem("token");
+    async function loadDashboard() {
+        const token = sessionStorage.getItem("token");
 
-    if (!token) {
-        window.location.href = "LoginSection.html";
-        return;
-    }
-
-    try {
-        const response = await fetch(
-            "https://secure-bank-backend-4ayn.onrender.com/api/auth/dashboard",
-            {
-                method: "GET",
-                headers: {
-                    "Authorization": "Bearer " + token
-                }
-            }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            sessionStorage.removeItem("token");
+        if (!token) {
             window.location.href = "LoginSection.html";
             return;
         }
 
-        const customer = data.customer;
+        try {
+            const response = await fetch(`${API_BASE}/api/auth/dashboard`, {
+                method: "GET",
+                headers: { "Authorization": "Bearer " + token }
+            });
 
-        document.getElementById("customerName").textContent =
-            "Welcome, " + customer.full_name;
+            const data = await response.json();
 
-        document.getElementById("customerId").textContent =
-            customer.customer_id;
-
-        document.getElementById("fullName").textContent =
-            customer.full_name;
-
-        document.getElementById("accountNumber").textContent =
-            customer.account_number;
-
-        document.getElementById("email").textContent =
-            customer.email;
-
-        document.getElementById("phone").textContent =
-            customer.phone;
-
-        document.getElementById("balance").textContent =
-            "₹" + Number(customer.balance).toFixed(2);
-
-    } catch (error) {
-        document.getElementById("message").textContent =
-            "Unable to connect to server.";
-        console.error(error);
-    }
-}
-
-async function logout() {
-
-    const token = sessionStorage.getItem("token");
-
-    try {
-        await fetch("https://secure-bank-backend-4ayn.onrender.com/api/auth/logout", {
-            method: "POST",
-            headers: {
-                "Authorization": "Bearer " + token
+            if (!response.ok) {
+                sessionStorage.removeItem("token");
+                window.location.href = "LoginSection.html";
+                return;
             }
-        });
 
-    } catch (error) {
-        console.error("Logout Error:", error);
+            const customer = data.customer;
+
+            document.getElementById("customerName").textContent = "Welcome, " + customer.full_name;
+            document.getElementById("customerId").textContent = customer.customer_id;
+            document.getElementById("fullName").textContent = customer.full_name;
+            document.getElementById("accountNumber").textContent = customer.account_number;
+            document.getElementById("accountNumberTop").textContent = customer.account_number;
+            document.getElementById("email").textContent = customer.email;
+            document.getElementById("phone").textContent = customer.phone;
+            document.getElementById("balance").textContent = "₹" + Number(customer.balance).toFixed(2);
+
+            // Load transactions & loans in parallel
+            loadTransactions(token);
+            loadLoans(token);
+
+        } catch (error) {
+            document.getElementById("message").textContent = "Unable to connect to server.";
+            console.error(error);
+        }
     }
 
-    sessionStorage.removeItem("token");
-    window.location.href = "LoginSection.html";
-}
+    async function loadTransactions(token) {
+        const tbody = document.getElementById("transactionsBody");
 
-loadDashboard();
+        try {
+            const response = await fetch(`${API_BASE}/api/transactions/history`, {
+                method: "GET",
+                headers: { "Authorization": "Bearer " + token }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                tbody.innerHTML = `<tr><td colspan="5">Unable to load transactions</td></tr>`;
+                return;
+            }
+
+            const transactions = data.transactions || [];
+
+            if (transactions.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5">No transactions found</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = "";
+            transactions.slice(0, 5).forEach(t => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${new Date(t.created_at).toLocaleDateString("en-IN")}</td>
+                    <td>${t.transaction_type}</td>
+                    <td>₹${Number(t.amount).toFixed(2)}</td>
+                    <td>${t.description || "-"}</td>
+                    <td>${t.reference_number || "-"}</td>
+                `;
+                tbody.appendChild(row);
+            });
+
+        } catch (error) {
+            tbody.innerHTML = `<tr><td colspan="5">Error loading transactions</td></tr>`;
+        }
+    }
+
+    async function loadLoans(token) {
+        const tbody = document.getElementById("loansBody");
+
+        try {
+            const response = await fetch(`${API_BASE}/api/loans/my-loans`, {
+                method: "GET",
+                headers: { "Authorization": "Bearer " + token }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                tbody.innerHTML = `<tr><td colspan="6">Unable to load loans</td></tr>`;
+                return;
+            }
+
+            const loans = data.loans || [];
+
+            if (loans.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6">No loans applied yet</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = "";
+            loans.forEach(l => {
+                const statusClass = l.loan_status === "Pending" ? "status-pending" :
+                                    l.loan_status === "Approved" ? "status-approved" : "status-rejected";
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${l.loan_id}</td>
+                    <td>${l.loan_type}</td>
+                    <td>₹${Number(l.loan_amount).toFixed(2)}</td>
+                    <td>${l.tenure_months} Months</td>
+                    <td class="${statusClass}">${l.loan_status}</td>
+                    <td>${new Date(l.applied_at).toLocaleDateString("en-IN")}</td>
+                `;
+                tbody.appendChild(row);
+            });
+
+        } catch (error) {
+            tbody.innerHTML = `<tr><td colspan="6">Error loading loans</td></tr>`;
+        }
+    }
+
+    async function logout() {
+        const token = sessionStorage.getItem("token");
+        try {
+            await fetch(`${API_BASE}/api/auth/logout`, {
+                method: "POST",
+                headers: { "Authorization": "Bearer " + token }
+            });
+        } catch (error) {
+            console.error("Logout Error:", error);
+        }
+        sessionStorage.removeItem("token");
+        window.location.href = "LoginSection.html";
+    }
+
+    loadDashboard();
 </script>
 
 </body>
