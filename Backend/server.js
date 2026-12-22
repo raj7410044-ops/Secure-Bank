@@ -1,5 +1,6 @@
 require('dotenv').config();
 const cors=require('cors');
+const { rateLimit } = require('express-rate-limit');
 
 const express = require('express');
 const db = require('./config/db');
@@ -16,10 +17,40 @@ console.log("AUTH ROUTES TYPE:", typeof authRoutes);
 console.log("ACCOUNTS ROUTES TYPE:", typeof accountsRoutes);
 
 const app = express();
-app.use(cors());
+app.use(cors({
+    origin: [
+        "https://raj7410044-ops.github.io",
+        "http://localhost:5500",
+        "http://127.0.0.1:5500"
+    ],
+    credentials: true
+}));
 console.log("MY SECURE BANK SERVER FILE IS RUNNING")
 
 app.use(express.json());
+// ================= RATE LIMITING =================
+// General limiter: 15 min mein max 100 requests
+const generalLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 100,
+    message: { message: "Too many requests, please try again later." },
+    standardHeaders: true,
+    legacyHeaders: false
+});
+
+// Strict limiter for auth routes: 15 min mein max 10 attempts
+const authLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 10,
+    message: { message: "Too many attempts, please try again after 15 minutes." },
+    standardHeaders: true,
+    legacyHeaders: false
+});
+
+app.use('/api/', generalLimiter);
+app.use('/api/auth/login', authLimiter);
+app.use('/api/auth/register', authLimiter);
+app.use('/api/admin/login', authLimiter);
 app.use((req, res, next) => {
     console.log("REQUEST RECEIVED:", req.method, req.originalUrl);
     next();
