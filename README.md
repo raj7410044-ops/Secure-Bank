@@ -13,7 +13,24 @@ A full-stack **Secure Bank Management Web Application** built with **Node.js, Ex
 > ⚠️ **Note:** Backend is hosted on Render's free tier — first request may take 30-50 seconds to wake up.
 
 ---
+## 📸 Screenshots
 
+### 🏠 Home Page
+![Home Page](Screenshot%202026-12-27%20133545.png)
+
+### 🛡️ Admin Dashboard
+![Admin Dashboard](Screenshot%202026-12-27%20134008.png)
+
+### 👤 Customer Dashboard
+![Customer Dashboard](Screenshot%202026-12-27%20133936.png)
+
+### 🤖 AI Banking Assistant
+![AI Chatbot](Screenshot%202026-12-27%20134218.png)
+
+### 📝 Loan Application
+![Loan Application](Screenshot%202026-12-27%20134128.png)
+
+----
 ## ✨ Key Features
 
 ### 👤 Customer Portal
